@@ -1,5 +1,5 @@
 """
-config.py — LLM backend aur settings manage karta hai
+config.py — LLM backend and settings management
 """
 
 import os

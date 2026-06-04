@@ -1,5 +1,5 @@
 """
-cli.py — Main entry point. Stdin se error lo ya file directly run karo.
+cli.py — Main entry point. 
 """
 
 import sys
@@ -48,7 +48,6 @@ def main(ctx, python_file, backend):
         _run_stdin_mode()
         return
 
-    # Kuch bhi nahi diya — help dikhao
     click.echo(ctx.get_help())
 
 
@@ -60,7 +59,7 @@ def main(ctx, python_file, backend):
               help="Ollama model name (default: llama3.2)")
 @click.option("--show", is_flag=True, help="Current config dikhao")
 def config(backend, model, show):
-    """whyerror settings configure karo."""
+   
     if show:
         cfg = get_config()
         click.echo("\nCurrent config:")
@@ -96,7 +95,7 @@ def _run_stdin_mode():
 
 
 def _run_file_mode(python_file: str):
-    """Python file directly run karo aur stderr capture karo."""
+    
     if not os.path.exists(python_file):
         print_error_msg(f"File not found: {python_file}")
         sys.exit(1)
@@ -109,11 +108,9 @@ def _run_file_mode(python_file: str):
         text=True,
     )
 
-    # stdout print karo (normal output)
     if result.stdout:
         sys.stdout.write(result.stdout)
 
-    # Agar koi error hai toh analyze karo
     if result.returncode != 0 and result.stderr:
         _analyze_and_print(result.stderr)
     elif result.returncode == 0:
@@ -130,14 +127,12 @@ def _analyze_and_print(stderr_text: str):
         print_no_error()
         return
 
-    # Source code context nikalo
     source_ctx = None
     if error_info.filename and error_info.line_number:
         source_ctx = get_source_context(error_info.filename, error_info.line_number)
 
     context_str = format_context_for_llm(source_ctx)
 
-    # LLM se explanation lo
     try:
         from rich.console import Console
         Console().print("[dim]Analyzing...[/dim]", end="\r")

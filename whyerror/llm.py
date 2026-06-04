@@ -1,5 +1,6 @@
 """
-llm.py — Ollama ya Groq ko call karta hai, structured response wapas leta hai
+llm.py — Ollama or groq call for error explanation. Send error to LLMand get structured explanation back.
+Returns dict with keys: what_happened, most_likely_cause, fix, confidence
 """
 
 import json
@@ -34,7 +35,7 @@ Keep all explanations under 2 sentences each. Be specific, not generic."""
 
 def explain_error(error_type: str, error_message: str, traceback: str, source_context: str) -> dict:
     """
-    LLM ko error bhejo aur structured explanation wapas lo.
+    Send error to LLM and get structured explanation back.
     Returns dict with keys: what_happened, most_likely_cause, fix, confidence
     """
     config = get_config()
@@ -116,7 +117,7 @@ def _call_groq(prompt: str, config: dict) -> dict:
 
 
 def _parse_llm_response(raw_text: str) -> dict:
-    """LLM response se JSON nikalo."""
+    """Parse LLM response and extract structured information."""
     text = raw_text.strip()
 
     # Remove markdown code blocks if present

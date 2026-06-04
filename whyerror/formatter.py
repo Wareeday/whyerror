@@ -1,6 +1,6 @@
 """
-formatter.py — Terminal mein clean aur colored output print karta hai
-Rich library use karta hai, agar nahi hai toh plain text fallback
+formatter.py — Terminal output functions for whyerror.
+Rich library use if available, otherwise fallback to plain text.
 """
 
 def print_analysis(error_info, explanation: dict):
@@ -33,7 +33,7 @@ def _rich_output(error_info, explanation: dict):
 
     console.print()
 
-    # Header — error type aur location
+    # Header — error type and location
     header = Text()
     header.append("  ERROR  ", style="bold white on red")
     header.append(f"  {error_info.error_type}", style="bold red")
@@ -71,7 +71,7 @@ def _rich_output(error_info, explanation: dict):
 
 
 def _plain_output(error_info, explanation: dict):
-    """Rich nahi hai toh plain text output."""
+    """Rich not available."""
     print()
     print(f"ERROR: {error_info.error_type}: {error_info.error_message}")
     if error_info.filename:

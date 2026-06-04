@@ -1,5 +1,5 @@
 """
-context.py — Error wali file ka source code padhta hai
+context.py — source code context handling
 """
 
 import os
@@ -17,8 +17,8 @@ class SourceContext:
 
 def get_source_context(filename: str, error_line: int, window: int = 10) -> Optional[SourceContext]:
     """
-    Error wali file kholo aur error line ke aas paas ki lines nikalo.
-    window = kitni lines upar aur neeche dikhani hain
+    Get source context around an error line in a file.
+    window = number of lines to show above and below the error line
     """
     if not filename or not os.path.exists(filename):
         return None
@@ -46,7 +46,7 @@ def get_source_context(filename: str, error_line: int, window: int = 10) -> Opti
 
 
 def format_context_for_llm(context: Optional[SourceContext]) -> str:
-    """SourceContext ko LLM ke liye readable string mein convert karo."""
+
     if not context:
         return "Source code unavailable."
 
