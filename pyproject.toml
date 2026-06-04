@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "whyerror"
+version = "0.1.0"
+description = "AI-powered Python error explainer — pipe your error, get an instant fix"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+keywords = ["debugging", "ai", "llm", "errors", "developer-tools"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Debuggers",
+]
+dependencies = [
+    "click>=8.0",
+    "groq>=0.4.0",
+    "pytest>=7.0",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+groq = ["groq>=0.4.0"]
+
+[project.scripts]
+whyerror = "whyerror.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/whyerror"
+Issues = "https://github.com/yourusername/whyerror/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["whyerror*"]
