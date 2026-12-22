@@ -20,6 +20,8 @@ def get_source_context(filename: str, error_line: int, window: int = 10) -> Opti
     Get source context around an error line in a file.
     window = number of lines to show above and below the error line
     """
+    if window < 0 or error_line < 1:
+        return None
     if not filename or not os.path.exists(filename):
         return None
 
@@ -30,6 +32,8 @@ def get_source_context(filename: str, error_line: int, window: int = 10) -> Opti
         return None
 
     total = len(all_lines)
+    if error_line > total:
+        return None
     start = max(0, error_line - window - 1)
     end = min(total, error_line + window)
 
