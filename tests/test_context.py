@@ -110,6 +110,16 @@ def test_first_line_error():
         os.unlink(path)
 
 
+def test_invalid_context_bounds():
+    path = _make_temp_file("first\nsecond\n")
+    try:
+        for line, window in [(0, 1), (-1, 1), (3, 1), (1, -1)]:
+            assert get_source_context(path, line, window) is None
+        assert get_source_context(path, 2, 0).lines == [(2, "second", True)]
+    finally:
+        os.unlink(path)
+
+
 def test_last_line_error():
     path = _make_temp_file(SAMPLE_CODE)
     try:
@@ -131,6 +141,7 @@ if __name__ == "__main__":
         test_format_for_llm_contains_arrow,
         test_format_none_context,
         test_first_line_error,
+        test_invalid_context_bounds,
         test_last_line_error,
     ]
 
