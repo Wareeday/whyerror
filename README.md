@@ -12,6 +12,17 @@ No more copy-pasting errors into ChatGPT. No more Stack Overflow tab-switching. 
 
 ## Output Example
 
+**Input** — the traceback piped to `whyerror`:
+
+```pytb
+Traceback (most recent call last):
+  File "app.py", line 47, in get_user
+    name = user['user_id']
+KeyError: 'user_id'
+```
+
+**Example output** — the explanation can vary with the model and source context:
+
 ```
   ERROR   KeyError: 'user_id'
   → app.py line 47
@@ -20,12 +31,11 @@ What happened
   You're accessing a dict key 'user_id' that doesn't exist in the dict.
 
 Most likely cause
-  The dict only has key 'id' — the API response structure changed or
-  the key was renamed from 'user_id' to 'id' on line 12.
+  The caller may have passed a user record with 'id' instead of 'user_id'.
 
 How to fix
-  Change dict['user_id'] to dict['id']
-  Or use dict.get('user_id') for safe access.
+  Check the keys in user. If the identifier is stored under 'id',
+  use user['id'] instead of user['user_id'].
 
   Confidence: 92%
 ```
